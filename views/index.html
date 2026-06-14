@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Washoku — Traditional Japanese Cuisine</title>
+  <meta name="description" content="Discover the art, philosophy, and flavors of traditional Japanese cuisine. Explore our curated list of the top 10 classic dishes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Noto+Serif+JP:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#home" class="logo" id="nav-logo">
+        <span class="kanji-logo">和食</span>
+        <span class="romaji-logo">Washoku</span>
+      </a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="#intro" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#dishes" class="nav-link">Dishes</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Navigation Menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content fade-in-element">
+        <span class="hero-kanji-bg">日本料理</span>
+        <h1 class="hero-title">
+          <span class="en-title">Traditional Japanese Cuisine</span>
+          <span class="jp-title">日本の伝統料理</span>
+        </h1>
+        <hr class="crimson-divider">
+        <p class="hero-tagline">A journey through Japan's most beloved flavors.</p>
+        <a href="#dishes" class="cta-btn">Explore Dishes</a>
+      </div>
+      <a href="#intro" class="scroll-down" aria-label="Scroll Down">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section" id="intro">
+      <div class="container intro-container">
+        <!-- Vertical Accent Text -->
+        <div class="vertical-accent">日本の味</div>
+        
+        <div class="intro-text-column fade-in-element">
+          <h2 class="section-title">The Art of Washoku</h2>
+          <hr class="title-divider">
+          <p class="intro-paragraph">
+            Traditional Japanese cuisine, known as Washoku, is a celebration of seasonal harmony, clean flavors, and visual artistry. Recognized as a UNESCO Intangible Cultural Heritage, it balances nourishment with aesthetic grace, connecting diners deeply to nature. Every dish is crafted to reflect the transient beauty of the changing seasons.
+          </p>
+          <div class="intro-signature">
+            <span class="signature-kanji">一期一会</span>
+            <span class="signature-translation">Ichigo Ichie — Treasure every encounter</span>
+          </div>
+        </div>
+        
+        <div class="intro-visual-column fade-in-element">
+          <!-- Cherry Blossom Branch SVG -->
+          <div class="blossom-svg-wrapper">
+            <svg viewBox="0 0 500 500" width="100%" height="100%" class="blossom-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="petal-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF0F5" />
+                  <stop offset="60%" stop-color="#FFB7C5" />
+                  <stop offset="100%" stop-color="#C0392B" stop-opacity="0.8" />
+                </radialGradient>
+                <linearGradient id="branch-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1a120b" />
+                  <stop offset="100%" stop-color="#3d2c1e" />
+                </linearGradient>
+              </defs>
+              <!-- Cherry Blossom Branch -->
+              <path d="M 500 450 Q 380 400 300 320 T 150 220 Q 90 200 20 180" fill="none" stroke="url(#branch-grad)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 340 348 Q 280 250 290 180 Q 295 130 250 90" fill="none" stroke="url(#branch-grad)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 230 286 Q 160 270 120 220" fill="none" stroke="url(#branch-grad)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 175 240 Q 140 160 80 140" fill="none" stroke="url(#branch-grad)" stroke-width="3" stroke-linecap="round"/>
+              
+              <!-- Floating petals in wind -->
+              <path d="M 80 350 C 70 330, 90 310, 100 330 C 110 350, 90 370, 80 350 Z" fill="url(#petal-grad)" transform="rotate(15 90 340)"/>
+              <path d="M 180 420 C 170 400, 190 380, 200 400 C 210 420, 190 440, 180 420 Z" fill="url(#petal-grad)" transform="rotate(-30 190 410)"/>
+              <path d="M 420 120 C 410 100, 430 80, 440 100 C 450 120, 430 140, 420 120 Z" fill="url(#petal-grad)" transform="rotate(45 430 110)"/>
+
+              <!-- Blossom Clusters (Group of Petals + Golden Centers) -->
+              <!-- Cluster 1: On main branch -->
+              <g transform="translate(300, 320)">
+                <circle cx="-10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="-14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="15" r="14" fill="url(#petal-grad)" />
+                <!-- Flower Center -->
+                <circle cx="0" cy="2" r="5" fill="#D4AF37" />
+                <path d="M0,2 L-5,-5 M0,2 L5,-5 M0,2 L-7,2 M0,2 L7,2 M0,2 L-4,8 M0,2 L4,8" stroke="#D4AF37" stroke-width="1.5" />
+              </g>
+
+              <!-- Cluster 2: Upper branch -->
+              <g transform="translate(290, 180) scale(0.85)">
+                <circle cx="-10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="-14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="15" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="2" r="5" fill="#D4AF37" />
+              </g>
+
+              <!-- Cluster 3: Left side branch -->
+              <g transform="translate(120, 220) scale(0.75)">
+                <circle cx="-10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="-14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="15" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="2" r="5" fill="#D4AF37" />
+              </g>
+
+              <!-- Cluster 4: Top branches -->
+              <g transform="translate(250, 90) scale(0.8)">
+                <circle cx="-10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="10" cy="-10" r="14" fill="url(#petal-grad)" />
+                <circle cx="-14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="14" cy="8" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="15" r="14" fill="url(#petal-grad)" />
+                <circle cx="0" cy="2" r="5" fill="#D4AF37" />
+              </g>
+
+              <!-- Buds / Small single flowers -->
+              <circle cx="80" cy="140" r="8" fill="url(#petal-grad)" />
+              <circle cx="72" cy="145" r="6" fill="url(#petal-grad)" />
+              
+              <circle cx="20" cy="180" r="7" fill="url(#petal-grad)" />
+              
+              <circle cx="175" cy="240" r="8" fill="url(#petal-grad)" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dishes Grid Section -->
+    <section class="dishes-section" id="dishes">
+      <div class="container">
+        <div class="section-header fade-in-element">
+          <span class="section-kanji-subtitle">日本料理十二選</span>
+          <h2 class="section-title centered">Twelve Traditional Masters</h2>
+          <hr class="title-divider centered">
+          <p class="section-tagline">A selection of time-honored dishes that define the Japanese culinary art.</p>
+        </div>
+
+        <div class="dishes-grid">
+          <!-- Dish 1: Sushi -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="/images/sushi.png" alt="Sushi (寿司)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Seafood</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Sushi</h3>
+                <span class="dish-japanese-name">寿司</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥2,400 / $19.50</span>
+              </div>
+              <p class="dish-description">Vinegared rice topped with fresh raw fish and seafood.</p>
+            </div>
+          </article>
+
+          <!-- Dish 2: Ramen -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=800&q=80" alt="Ramen (ラーメン)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Noodles</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Ramen</h3>
+                <span class="dish-japanese-name">ラーメン</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥1,300 / $10.50</span>
+              </div>
+              <p class="dish-description">Rich broth noodle soup with toppings like egg and pork.</p>
+            </div>
+          </article>
+
+          <!-- Dish 3: Tempura -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="/images/tempura.png" alt="Tempura (天ぷら)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Seafood</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Tempura</h3>
+                <span class="dish-japanese-name">天ぷら</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥1,800 / $14.50</span>
+              </div>
+              <p class="dish-description">Light, crispy battered and fried seafood and vegetables.</p>
+            </div>
+          </article>
+
+          <!-- Dish 4: Sashimi -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=800&q=80" alt="Sashimi (刺身)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Seafood</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Sashimi</h3>
+                <span class="dish-japanese-name">刺身</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥2,200 / $18.00</span>
+              </div>
+              <p class="dish-description">Thinly sliced raw fish served with soy sauce and wasabi.</p>
+            </div>
+          </article>
+
+          <!-- Dish 5: Udon -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=800&q=80" alt="Udon (うどん)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Noodles</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Udon</h3>
+                <span class="dish-japanese-name">うどん</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥1,100 / $9.00</span>
+              </div>
+              <p class="dish-description">Thick wheat noodles in a mild soy-based broth.</p>
+            </div>
+          </article>
+
+          <!-- Dish 6: Miso Soup -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Miso Soup (味噌汁)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Soy</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Miso Soup</h3>
+                <span class="dish-japanese-name">味噌汁</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥400 / $3.25</span>
+              </div>
+              <p class="dish-description">Fermented soybean paste soup with tofu and seaweed.</p>
+            </div>
+          </article>
+
+          <!-- Dish 7: Yakitori -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80" alt="Yakitori (焼き鳥)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Chicken</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Yakitori</h3>
+                <span class="dish-japanese-name">焼き鳥</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥700 / $5.75</span>
+              </div>
+              <p class="dish-description">Skewered grilled chicken glazed with sweet soy tare.</p>
+            </div>
+          </article>
+
+          <!-- Dish 8: Onigiri -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?auto=format&fit=crop&w=800&q=80" alt="Onigiri (おにぎり)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Rice</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Onigiri</h3>
+                <span class="dish-japanese-name">おにぎり</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥300 / $2.50</span>
+              </div>
+              <p class="dish-description">Hand-pressed rice balls wrapped in crispy nori seaweed.</p>
+            </div>
+          </article>
+
+          <!-- Dish 9: Tonkatsu -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="/images/tonkatsu.png" alt="Tonkatsu (とんかつ)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Pork</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Tonkatsu</h3>
+                <span class="dish-japanese-name">とんかつ</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥1,500 / $12.00</span>
+              </div>
+              <p class="dish-description">Breaded, deep-fried pork cutlet served with cabbage.</p>
+            </div>
+          </article>
+
+          <!-- Dish 10: Matcha Ice Cream -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=800&q=80" alt="Matcha Ice Cream (抹茶アイス)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Matcha</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Matcha Ice Cream</h3>
+                <span class="dish-japanese-name">抹茶アイス</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥500 / $4.00</span>
+              </div>
+              <p class="dish-description">Creamy green tea flavored traditional dessert.</p>
+            </div>
+          </article>
+
+          <!-- Dish 11: Takoyaki -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="/images/takoyaki.png" alt="Takoyaki (たこ焼き)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Seafood</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Takoyaki</h3>
+                <span class="dish-japanese-name">たこ焼き</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥800 / $6.50</span>
+              </div>
+              <p class="dish-description">Savory round balls of batter filled with tender octopus pieces.</p>
+            </div>
+          </article>
+
+          <!-- Dish 12: Okonomiyaki -->
+          <article class="dish-card fade-in-element">
+            <div class="dish-img-container">
+              <img src="/images/okonomiyaki.png" alt="Okonomiyaki (お好み焼き)" class="dish-img" loading="lazy">
+              <span class="dish-tag">Savory</span>
+            </div>
+            <div class="dish-info">
+              <div class="dish-names">
+                <h3 class="dish-english-name">Okonomiyaki</h3>
+                <span class="dish-japanese-name">お好み焼き</span>
+              </div>
+              <div class="dish-meta">
+                <span class="dish-price">¥1,100 / $9.00</span>
+              </div>
+              <p class="dish-description">Savory pan-fried cabbage pancake with various toppings.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Banner -->
+    <section class="philosophy-section">
+      <div class="philosophy-overlay"></div>
+      <div class="philosophy-content fade-in-element">
+        <span class="philosophy-kanji">食は文化なり</span>
+        <blockquote class="philosophy-quote">"Food is culture."</blockquote>
+        <div class="philosophy-desc">Reflecting the harmony of nature, seasonality, and respect.</div>
+      </div>
+    </section>
+
+    <!-- Contact & Reservation -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-container">
+        <!-- Vertical Accent Text -->
+        <div class="vertical-accent right">一期一会</div>
+        
+        <div class="contact-info-column fade-in-element">
+          <h2 class="section-title">Join Us</h2>
+          <hr class="title-divider">
+          <p class="contact-intro">Experience the traditional culinary arts of Japan. We invite you to sit at our table and share in this heritage.</p>
+          
+          <ul class="contact-details">
+            <li>
+              <span class="contact-label"><i class="fa-solid fa-location-dot"></i> Address:</span>
+              <span class="contact-value">1-2-1 Yurakucho, Chiyoda-ku, Tokyo, Japan</span>
+            </li>
+            <li>
+              <span class="contact-label"><i class="fa-solid fa-phone"></i> Phone:</span>
+              <span class="contact-value">+81 (0)3-1234-5678</span>
+            </li>
+            <li>
+              <span class="contact-label"><i class="fa-solid fa-envelope"></i> Email:</span>
+              <span class="contact-value">reservations@washoku.jp</span>
+            </li>
+            <li>
+              <span class="contact-label"><i class="fa-solid fa-clock"></i> Hours:</span>
+              <span class="contact-value">Mon - Sat: 17:30 - 23:00 (Closed Sundays)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-column fade-in-element">
+          <form class="reservation-form" onsubmit="event.preventDefault(); alert('Thank you! Your reservation inquiry has been sent.');">
+            <h3 class="form-title">Reservation Inquiry</h3>
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <input type="time" id="time" name="time" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <select id="guests" name="guests" required>
+                <option value="" disabled selected>Number of Guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+            <button type="submit" class="submit-btn">Request Table</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <!-- Traditional Wave Pattern SVG Border -->
+    <div class="wave-border-container">
+      <svg class="wave-border" viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C150,40 200,20 300,20 C400,20 450,40 600,40 C750,40 800,20 900,20 C1000,20 1050,40 1200,40 L1200,40 L0,40 Z" fill="#050505"/>
+        <path d="M0,30 C100,30 150,10 300,10 C450,10 500,30 600,30 C700,30 750,10 900,10 C1050,10 1100,30 1200,30 L1200,40 L0,40 Z" fill="#0a0a0a"/>
+        <!-- Concentric wave patterns (Seigaiha style approximation) -->
+        <path d="M0,20 Q150,-10 300,20 T600,20 T900,20 T1200,20 L1200,40 L0,40 Z" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.3" />
+        <path d="M0,25 Q150,-5 300,25 T600,25 T900,25 T1200,25 L1200,40 L0,40 Z" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-opacity="0.4" />
+      </svg>
+    </div>
+    
+    <div class="footer-content container">
+      <div class="footer-logo">
+        <span class="kanji-logo">和食</span>
+        <span class="romaji-logo">Washoku</span>
+      </div>
+      <p class="footer-copyright">&copy; 2026 Washoku Japanese Cuisine. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JS -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

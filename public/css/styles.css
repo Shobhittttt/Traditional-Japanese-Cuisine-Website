@@ -1,0 +1,1055 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CUSTOM STYLESHEET
+   Project: Traditional Japanese Cuisine Website (Washoku)
+   ========================================================================== */
+
+/* Variables & Theme Colors */
+:root {
+  --deep-black: #0a0a0a;
+  --black-alt: #121212;
+  --warm-white: #f9f5f0;
+  --crimson: #C0392B;
+  --crimson-light: rgba(192, 57, 43, 0.15);
+  --gold: #D4AF37;
+  --gold-light: rgba(212, 175, 55, 0.15);
+  --muted-stone: #e8e0d5;
+  --text-dark: #222222;
+  --text-muted: #666666;
+  --text-light: #f9f5f0;
+  --font-headings: 'Noto Serif JP', serif;
+  --font-body: 'Lato', sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.25s ease;
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--warm-white);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6, .kanji-logo, .hero-kanji-bg, .philosophy-kanji, .vertical-accent {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  color: var(--deep-black);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Scroll Animation classes */
+.fade-in-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1), 
+              transform 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.fade-in-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR (STICKY)
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(249, 245, 240, 0.1);
+  transition: var(--transition-smooth);
+  padding: 1.25rem 0;
+}
+
+.navbar.scrolled {
+  background-color: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kanji-logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--warm-white);
+  letter-spacing: 2px;
+  transition: var(--transition-fast);
+}
+
+.romaji-logo {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--gold);
+  border-left: 1px solid var(--crimson);
+  padding-left: 0.5rem;
+}
+
+.navbar.scrolled .kanji-logo {
+  color: var(--warm-white);
+}
+
+.nav-list {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--warm-white);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--crimson);
+  transition: var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Hamburger button */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  width: 30px;
+  height: 24px;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--warm-white);
+  transition: var(--transition-fast);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-light);
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.75) 0%,
+    rgba(10, 10, 10, 0.6) 50%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 800px;
+}
+
+/* Cinematic large Japanese characters as subtle background */
+.hero-kanji-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10rem;
+  color: rgba(249, 245, 240, 0.03);
+  font-weight: 900;
+  z-index: -1;
+  white-space: nowrap;
+  letter-spacing: 20px;
+  pointer-events: none;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.en-title {
+  font-size: 3.5rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: var(--warm-white);
+  line-height: 1.2;
+}
+
+.jp-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 8px;
+  color: var(--gold);
+}
+
+.crimson-divider {
+  border: 0;
+  height: 2px;
+  width: 80px;
+  background-color: var(--crimson);
+  margin: 1.5rem auto;
+}
+
+.hero-tagline {
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: var(--muted-stone);
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--warm-white);
+  background-color: var(--crimson);
+  border: 1px solid var(--crimson);
+  padding: 1rem 2.2rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+}
+
+.cta-btn:hover {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* Scroll down indicator */
+.scroll-down {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: var(--muted-stone);
+  font-size: 1.5rem;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.scroll-down:hover {
+  color: var(--gold);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translate(-50%, 0);
+  }
+  40% {
+    transform: translate(-50%, -10px);
+  }
+  60% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+/* ==========================================================================
+   INTRO SECTION (ABOUT)
+   ========================================================================== */
+.intro-section {
+  padding: 8rem 0;
+  background-color: var(--warm-white);
+  position: relative;
+}
+
+/* Vertical Japanese accent text decoration */
+.vertical-accent {
+  position: absolute;
+  top: 4rem;
+  left: 2rem;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 1.5rem;
+  letter-spacing: 8px;
+  color: rgba(10, 10, 10, 0.1);
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.vertical-accent.right {
+  left: auto;
+  right: 2rem;
+  top: 6rem;
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+}
+
+.intro-text-column {
+  flex: 1.2;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  color: var(--deep-black);
+}
+
+.section-title.centered {
+  text-align: center;
+}
+
+.title-divider {
+  border: 0;
+  height: 1.5px;
+  width: 60px;
+  background-color: var(--crimson);
+  margin-bottom: 2rem;
+}
+
+.title-divider.centered {
+  margin: 0 auto 1.5rem auto;
+}
+
+.intro-paragraph {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.intro-signature {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.signature-kanji {
+  font-family: var(--font-headings);
+  font-size: 1.8rem;
+  color: var(--crimson);
+  font-weight: 900;
+  border: 1px solid var(--crimson);
+  padding: 0.2rem 0.6rem;
+}
+
+.signature-translation {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.intro-visual-column {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blossom-svg-wrapper {
+  width: 100%;
+  max-width: 400px;
+  background-color: rgba(232, 224, 213, 0.3);
+  border-radius: 50%;
+  padding: 1.5rem;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.blossom-svg {
+  filter: drop-shadow(0px 8px 12px rgba(10, 10, 10, 0.08));
+}
+
+/* ==========================================================================
+   DISHES GRID SECTION
+   ========================================================================== */
+.dishes-section {
+  padding: 8rem 0;
+  background-color: #f2ebe1;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.section-kanji-subtitle {
+  font-family: var(--font-headings);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--crimson);
+  display: block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.section-tagline {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.dish-card {
+  background-color: var(--deep-black);
+  border: 1px solid rgba(232, 224, 213, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.dish-img-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dish-tag {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: var(--crimson);
+  color: var(--warm-white);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  z-index: 2;
+}
+
+.dish-info {
+  padding: 1.8rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.dish-names {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.dish-english-name {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--warm-white);
+  letter-spacing: 1px;
+}
+
+.dish-japanese-name {
+  font-family: var(--font-headings);
+  font-size: 1.15rem;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.dish-meta {
+  display: flex;
+  margin-top: -0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.dish-price {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.dish-description {
+  font-size: 0.92rem;
+  color: var(--muted-stone);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+/* Card Hover Effects */
+.dish-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--crimson);
+  box-shadow: 0 12px 30px rgba(192, 57, 43, 0.35);
+}
+
+.dish-card:hover .dish-img {
+  transform: scale(1.1);
+}
+
+.dish-card:hover .dish-japanese-name {
+  color: var(--warm-white);
+}
+
+/* ==========================================================================
+   PHILOSOPHY BANNER
+   ========================================================================== */
+.philosophy-section {
+  position: relative;
+  padding: 10rem 0;
+  background-image: url('https://images.unsplash.com/photo-1542013936693-8848e5740a7a?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+  color: var(--warm-white);
+  overflow: hidden;
+}
+
+.philosophy-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 10, 10, 0.85);
+  z-index: 1;
+}
+
+.philosophy-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.philosophy-kanji {
+  display: block;
+  font-size: 3rem;
+  color: var(--crimson);
+  letter-spacing: 12px;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.philosophy-quote {
+  font-size: 2.5rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: var(--warm-white);
+  margin-bottom: 1rem;
+}
+
+.philosophy-desc {
+  font-size: 1.05rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   CONTACT & RESERVATION SECTION
+   ========================================================================== */
+.contact-section {
+  padding: 8rem 0;
+  background-color: var(--warm-white);
+  position: relative;
+}
+
+.contact-container {
+  display: flex;
+  gap: 5rem;
+}
+
+.contact-info-column {
+  flex: 1;
+}
+
+.contact-intro {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.contact-details li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--crimson);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.contact-value {
+  font-family: var(--font-headings);
+  font-size: 1.25rem;
+  color: var(--deep-black);
+  font-weight: 600;
+}
+
+.contact-form-column {
+  flex: 1;
+  background-color: var(--black-alt);
+  padding: 3rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.form-title {
+  font-size: 1.8rem;
+  color: var(--warm-white);
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.reservation-form input,
+.reservation-form select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(232, 224, 213, 0.2);
+  color: var(--warm-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.reservation-form input::placeholder {
+  color: #888888;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus {
+  outline: none;
+  border-color: var(--gold);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.reservation-form select option {
+  background-color: var(--deep-black);
+  color: var(--warm-white);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--crimson);
+  border: 1px solid var(--crimson);
+  color: var(--warm-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.submit-btn:hover {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background-color: var(--deep-black);
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.wave-border-container {
+  width: 100%;
+  margin-top: -39px;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wave-border {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 4rem;
+  text-align: center;
+}
+
+.footer .kanji-logo {
+  font-size: 2.5rem;
+  color: var(--warm-white);
+}
+
+.footer .romaji-logo {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+  color: #666666;
+  letter-spacing: 1px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.social-link {
+  font-size: 1.3rem;
+  color: var(--muted-stone);
+  transition: var(--transition-fast);
+}
+
+.social-link:hover {
+  color: var(--crimson);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Laptop & Large Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .dishes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .intro-container {
+    gap: 3rem;
+  }
+  
+  .en-title {
+    font-size: 2.8rem;
+  }
+  
+  .section-title {
+    font-size: 2.4rem;
+  }
+}
+
+/* Medium & Small Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 0;
+  }
+  
+  /* Mobile Hamburger drawer */
+  .hamburger-btn {
+    display: flex;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background-color: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(15px);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    transition: right 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    padding: 8rem 3rem 3rem 3rem;
+    border-left: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .nav-menu.open {
+    right: 0;
+  }
+  
+  .nav-list {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+  
+  .nav-link {
+    font-size: 1.1rem;
+    color: var(--warm-white);
+  }
+  
+  /* Animated Hamburger Menu cross */
+  .hamburger-btn.open .hamburger-bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    background-color: var(--gold);
+  }
+  .hamburger-btn.open .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-btn.open .hamburger-bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    background-color: var(--gold);
+  }
+  
+  /* Layout adjustments */
+  .intro-container, .contact-container {
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+  
+  .intro-text-column, .intro-visual-column, .contact-info-column, .contact-form-column {
+    width: 100%;
+    flex: none;
+  }
+  
+  .intro-visual-column {
+    order: -1; /* Display branch illustration above text on mobile */
+  }
+  
+  .hero-kanji-bg {
+    font-size: 6rem;
+  }
+  
+  .en-title {
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+  }
+  
+  .jp-title {
+    font-size: 1.6rem;
+    letter-spacing: 5px;
+  }
+  
+  .philosophy-kanji {
+    font-size: 2rem;
+  }
+  
+  .philosophy-quote {
+    font-size: 1.8rem;
+  }
+  
+  .vertical-accent {
+    display: none; /* Hide decorative vertical Kanji text on mobile to avoid overlap */
+  }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+  .dishes-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .hero-section {
+    background-attachment: scroll; /* Smoother on mobile browsers */
+  }
+  
+  .philosophy-section {
+    background-attachment: scroll;
+  }
+  
+  .en-title {
+    font-size: 1.8rem;
+  }
+  
+  .jp-title {
+    font-size: 1.4rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .contact-form-column {
+    padding: 1.5rem;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY & REDUCED MOTION PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  
+  *, .fade-in-element, .dish-img, .social-link, .submit-btn, .cta-btn, .hamburger-bar, .nav-menu {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .fade-in-element {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .dish-card:hover {
+    transform: none !important;
+  }
+  
+  .dish-card:hover .dish-img {
+    transform: none !important;
+  }
+}
